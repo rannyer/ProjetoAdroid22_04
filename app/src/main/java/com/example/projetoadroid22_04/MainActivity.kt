@@ -37,6 +37,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.example.projetoadroid22_04.core.notification.NotificationChannelFactory
 import com.example.projetoadroid22_04.feature.reminder.ui.ReminterNotificationButton
+import com.example.projetoadroid22_04.feature.reminder_schedule.ui.ScheduleReminderButton
 import com.example.projetoadroid22_04.ui.theme.ProjetoAdroid22_04Theme
 import java.util.jar.Manifest
 
@@ -191,6 +192,8 @@ fun NotificationScreen(
             }
             Spacer(modifier = Modifier.height(16.dp))
             ReminterNotificationButton()
+            Spacer(modifier = Modifier.height(16.dp))
+            ScheduleReminderButton()
         }
     }
 }
