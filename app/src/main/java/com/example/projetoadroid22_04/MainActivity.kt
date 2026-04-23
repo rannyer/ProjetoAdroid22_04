@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.example.projetoadroid22_04.core.notification.NotificationChannelFactory
+import com.example.projetoadroid22_04.feature.reminder.ui.ReminterNotificationButton
 import com.example.projetoadroid22_04.ui.theme.ProjetoAdroid22_04Theme
 import java.util.jar.Manifest
 
@@ -51,7 +54,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProjetoAdroid22_04Theme {
-                createNotificatonChannel()
+                NotificationChannelFactory.createAll(this)
                 NotificationScreen(
                     onNotifyClick = {
                         checkNotificationsPermissionAndSend()
@@ -186,6 +189,8 @@ fun NotificationScreen(
             ) {
                 Text("Enviar Notificacao")
             }
+            Spacer(modifier = Modifier.height(16.dp))
+            ReminterNotificationButton()
         }
     }
 }
